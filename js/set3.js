@@ -1,4 +1,18 @@
 /* ===== EASYLODGING SET 3 (PAGES 7–9) — BOOKINGS, CART, MODIFY & CANCEL ENGINE ===== */
+const _set3Script = document.querySelector('script[src$="js/set3.js"]');
+const _scriptSrc = _set3Script ? _set3Script.getAttribute('src') : 'js/set3.js';
+const ROOT_PREFIX = _scriptSrc.slice(0, _scriptSrc.length - 'js/set3.js'.length);
+const PAGES_PREFIX = ROOT_PREFIX === '' ? 'pages/' : './';
+
+function resolveImg(path) {
+  const clean = String(path || '').replace(/^(\.\.\/|\.\/)+/, '');
+  return ROOT_PREFIX + clean;
+}
+
+function pageHref(file) {
+  return PAGES_PREFIX + file;
+}
+
 const HOTELS = [
   {
     id: 'h1',
@@ -278,7 +292,7 @@ function quickBookHotel(hotelId) {
     email: user ? user.email : 'ali.raza@example.com'
   });
   saveBookings(bookings);
-  window.location.href = `./confirmation.html?ref=${ref}`;
+  window.location.href = pageHref(`confirmation.html?ref=${ref}`);
 }
 
 function renderCartDrawer() {
@@ -303,7 +317,7 @@ function renderCartDrawer() {
     grand += total;
     return `
       <div class="cart-item">
-        <div class="cart-item-img"><img src="${item.img}" alt="${item.hotelName}" /></div>
+        <div class="cart-item-img"><img src="${resolveImg(item.img)}" alt="${item.hotelName}" /></div>
         <div>
           <strong style="font-size:0.94rem;">${item.hotelName}</strong>
           <div style="font-size:0.8rem;color:var(--text-muted);">${item.roomType} · ${nights} nights</div>
@@ -343,7 +357,7 @@ function initCartAndQuickBook() {
       if (pickerGrid) {
         pickerGrid.innerHTML = HOTELS.map((h) => `
           <div class="hotel-pick-card">
-            <div class="img-frame img-mini"><img src="${h.img}" alt="${h.name}" /></div>
+            <div class="img-frame img-mini"><img src="${resolveImg(h.img)}" alt="${h.name}" /></div>
             <div class="hotel-pick-body">
               <strong style="font-size:0.98rem;">${h.name}</strong>
               <div style="font-size:0.82rem;color:var(--text-muted);">${h.city} · ${h.rating}</div>
@@ -395,7 +409,7 @@ function initCartAndQuickBook() {
       });
       saveBookings(bookings);
       saveCart([]);
-      window.location.href = `./confirmation.html?ref=${lastRef}`;
+      window.location.href = pageHref(`confirmation.html?ref=${lastRef}`);
     });
   }
 }
@@ -414,7 +428,7 @@ function initConfirmationPage() {
   statusEl.textContent = booking.status === 'Cancelled' ? '✕ Cancelled' : '✓ Confirmed';
   statusEl.className = 'status-pill ' + (booking.status === 'Cancelled' ? 'status-cancelled' : 'status-confirmed');
 
-  document.getElementById('confImg').src = booking.img;
+  document.getElementById('confImg').src = resolveImg(booking.img);
   document.getElementById('confImg').alt = booking.hotelName;
   document.getElementById('confHotelName').textContent = booking.hotelName;
   document.getElementById('confCity').textContent = booking.city;
@@ -427,7 +441,7 @@ function initConfirmationPage() {
   document.getElementById('sumTotal').textContent = formatPKR(total);
   document.getElementById('confEmailText').textContent = `Confirmation sent to ${booking.email}`;
 
-  document.getElementById('modifyLink').href = `./modify.html?ref=${booking.ref}`;
+  document.getElementById('modifyLink').href = pageHref(`modify.html?ref=${booking.ref}`);
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 }
 
@@ -468,7 +482,7 @@ function initBookingsPage() {
       return `
         <article class="booking-card">
           <div class="img-frame img-thumb">
-            <img src="${b.img}" alt="${b.hotelName}" />
+            <img src="${resolveImg(b.img)}" alt="${b.hotelName}" />
           </div>
           <div class="booking-info">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -484,8 +498,8 @@ function initBookingsPage() {
           <div class="booking-actions">
             <div class="booking-price">${formatPKR(total)}</div>
             <div class="booking-btn-group">
-              <a class="btn btn-primary btn-sm" href="./modify.html?ref=${b.ref}">Manage Trip</a>
-              <a class="btn btn-outline btn-sm" href="./confirmation.html?ref=${b.ref}">Receipt</a>
+              <a class="btn btn-primary btn-sm" href="${pageHref(`modify.html?ref=${b.ref}`)}">Manage Trip</a>
+              <a class="btn btn-outline btn-sm" href="${pageHref(`confirmation.html?ref=${b.ref}`)}">Receipt</a>
               <button type="button" class="btn btn-outline btn-sm" data-card-cart="${b.hotelId}">🛒 Cart</button>
             </div>
           </div>
@@ -538,7 +552,7 @@ function initModifyPage() {
     guestValEl.textContent = guestCount;
 
     // Current booking card
-    document.getElementById('curImg').src = b.img;
+    document.getElementById('curImg').src = resolveImg(b.img);
     document.getElementById('curImg').alt = b.hotelName;
     document.getElementById('curHotel').textContent = b.hotelName;
     document.getElementById('curCity').textContent = b.city;
@@ -608,7 +622,7 @@ function initModifyPage() {
     cancelModal.classList.remove('open');
     loadBooking(currentRef);
     showToast(`Booking ${currentRef} has been cancelled.`);
-    setTimeout(() => { window.location.href = './bookings.html?tab=Cancelled'; }, 1100);
+    setTimeout(() => { window.location.href = pageHref('bookings.html?tab=Cancelled'); }, 1100);
   });
 
   loadBooking(currentRef);

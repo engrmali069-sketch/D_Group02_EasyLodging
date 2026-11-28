@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Bookings — EasyLodging</title>
-  <link rel="stylesheet" href="css/set3.css" />
+  <title>Booking Confirmation — EasyLodging</title>
+  <link rel="stylesheet" href="../css/set3.css" />
 </head>
-<body data-page="bookings">
+<body data-page="confirmation">
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="./confirmation.html">
-        <img class="brand-logo" src="images/logo.png" alt="EasyLodging Logo" />
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
         Easy<span>Lodging</span>
       </a>
 
       <nav class="nav-center" id="navCenter" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a class="nav-link " href="./confirmation.html">Confirmation</a></li>
-          <li><a class="nav-link active" href="./bookings.html">My Bookings</a></li>
+          <li><a class="nav-link active" href="./confirmation.html">Confirmation</a></li>
+          <li><a class="nav-link " href="./bookings.html">My Bookings</a></li>
           <li><a class="nav-link " href="./modify.html">Modify / Cancel</a></li>
           <li><button class="nav-link" type="button" data-open-book>+ Book Hotel</button></li>
         </ul>
@@ -37,34 +37,73 @@
   <main class="container">
     <div class="page-header">
       <div>
-        <h1 class="page-title">My Bookings</h1>
-        <p class="page-subtitle">View upcoming stays, past trips, or cancelled reservations.</p>
+        <h1 class="page-title">Booking Confirmation</h1>
+        <p class="page-subtitle">Your reservation is locked in. Manage or print your itinerary anytime.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-teal" type="button" data-open-book>+ New Booking</button>
-        <button class="btn btn-outline" type="button" data-open-cart>🛒 Cart (<span data-cart-count>0</span>)</button>
+        <button class="btn btn-teal" type="button" data-open-book>+ Book Another Stay</button>
+        <button class="btn btn-outline" type="button" data-open-cart>🛒 View Cart (<span data-cart-count>0</span>)</button>
       </div>
     </div>
 
-    <div class="tabs-bar" role="tablist" aria-label="Booking Status Filter">
-      <button class="tab-btn active" type="button" data-tab="Upcoming" role="tab">
-        Upcoming <span class="tab-count" id="count-Upcoming">0</span>
-      </button>
-      <button class="tab-btn" type="button" data-tab="Past" role="tab">
-        Past <span class="tab-count" id="count-Past">0</span>
-      </button>
-      <button class="tab-btn" type="button" data-tab="Cancelled" role="tab">
-        Cancelled <span class="tab-count" id="count-Cancelled">0</span>
-      </button>
-    </div>
+    <div class="layout-2col">
+      <!-- Left: Status + Reference + Hotel Photo -->
+      <section class="card">
+        <div class="confirm-top-bar">
+          <div class="confirm-badges">
+            <span class="status-pill status-confirmed" id="confStatus">✓ Confirmed</span>
+            <span class="ref-chip" id="confRef">Ref: EL-90514</span>
+          </div>
+          <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Instant Confirmation</span>
+        </div>
 
-    <section class="bookings-list" id="bookingsList"></section>
+        <div class="img-frame img-hero">
+          <img id="confImg" src="../images/hotel-1-exterior.jpg" alt="Hotel Exterior" />
+        </div>
+
+        <div class="hotel-meta-block">
+          <h2 id="confHotelName">The Grand Skyline Hotel</h2>
+          <div class="meta-sub">
+            <span id="confCity">Islamabad · Blue Area</span>
+            <span id="confRating">4.9 ★ (312)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Stay Summary + Quick Action Buttons -->
+      <aside class="card">
+        <h2 style="font-size:1.25rem;font-weight:800;">Stay Summary</h2>
+        <div class="summary-list">
+          <div class="summary-row"><span>Check-in</span><strong id="sumCheckin">-</strong></div>
+          <div class="summary-row"><span>Check-out</span><strong id="sumCheckout">-</strong></div>
+          <div class="summary-row"><span>Room type</span><strong id="sumRoom">-</strong></div>
+          <div class="summary-row"><span>Nights &amp; Guests</span><strong id="sumNightsGuests">-</strong></div>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="price-val" id="sumTotal">PKR 0</span>
+        </div>
+
+        <div class="email-notice">
+          <span>✉️</span>
+          <span id="confEmailText">Confirmation sent to email</span>
+        </div>
+
+        <div class="action-stack">
+          <a class="btn btn-primary btn-block" href="./bookings.html">View in My Bookings</a>
+          <div class="action-row">
+            <a class="btn btn-outline" id="modifyLink" href="./modify.html">Modify / Cancel</a>
+            <button class="btn btn-outline" id="printBtn" type="button">🖨️ Print</button>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <a class="mb-item " href="./confirmation.html"><span>✓</span><span>Confirm</span></a>
-    <a class="mb-item active" href="./bookings.html"><span>🧳</span><span>Trips</span></a>
+    <a class="mb-item active" href="./confirmation.html"><span>✓</span><span>Confirm</span></a>
+    <a class="mb-item " href="./bookings.html"><span>🧳</span><span>Trips</span></a>
     <a class="mb-item " href="./modify.html"><span>✏️</span><span>Modify</span></a>
     <button class="mb-item" type="button" data-open-cart><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
     <button class="mb-item" type="button" data-login-trigger><span>👤</span><span>Sign in</span></button>
@@ -124,6 +163,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/set3.js"></script>
+  <script src="../js/set3.js"></script>
 </body>
 </html>
