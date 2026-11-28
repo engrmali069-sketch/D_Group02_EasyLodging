@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings — EasyLodging</title>
+  <link rel="stylesheet" href="css/set3.css" />
+</head>
+<body data-page="bookings">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./confirmation.html">
+        <img class="brand-logo" src="images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span>
+      </a>
+
+      <nav class="nav-center" id="navCenter" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link " href="./confirmation.html">Confirmation</a></li>
+          <li><a class="nav-link active" href="./bookings.html">My Bookings</a></li>
+          <li><a class="nav-link " href="./modify.html">Modify / Cancel</a></li>
+          <li><button class="nav-link" type="button" data-open-book>+ Book Hotel</button></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-open-cart aria-label="Open Booking Cart">
+          🛒 <span class="hide-xs">Cart</span> <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
+        <button class="login-btn" type="button" data-login-trigger>Sign in</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Bookings</h1>
+        <p class="page-subtitle">View upcoming stays, past trips, or cancelled reservations.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-teal" type="button" data-open-book>+ New Booking</button>
+        <button class="btn btn-outline" type="button" data-open-cart>🛒 Cart (<span data-cart-count>0</span>)</button>
+      </div>
+    </div>
+
+    <div class="tabs-bar" role="tablist" aria-label="Booking Status Filter">
+      <button class="tab-btn active" type="button" data-tab="Upcoming" role="tab">
+        Upcoming <span class="tab-count" id="count-Upcoming">0</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="Past" role="tab">
+        Past <span class="tab-count" id="count-Past">0</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="Cancelled" role="tab">
+        Cancelled <span class="tab-count" id="count-Cancelled">0</span>
+      </button>
+    </div>
+
+    <section class="bookings-list" id="bookingsList"></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a class="mb-item " href="./confirmation.html"><span>✓</span><span>Confirm</span></a>
+    <a class="mb-item active" href="./bookings.html"><span>🧳</span><span>Trips</span></a>
+    <a class="mb-item " href="./modify.html"><span>✏️</span><span>Modify</span></a>
+    <button class="mb-item" type="button" data-open-cart><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <button class="mb-item" type="button" data-login-trigger><span>👤</span><span>Sign in</span></button>
+  </nav>
+
+  <!-- Booking Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Booking Cart">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <h3>🛒 Booking Cart</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <div class="summary-total" style="padding:6px 0 14px;">
+          <span>Cart Total</span>
+          <span class="price-val" id="cartTotalPKR">PKR 0</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="cartCheckoutBtn" type="button">Confirm &amp; Book All →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Book Hotel Modal (All 5 Hotel Pictures) -->
+  <div class="backdrop" id="quickBookModal" role="dialog" aria-modal="true" aria-label="Book a Hotel">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>Book a Hotel</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);">Choose any property to book immediately or add to your cart.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hotel-picker-grid" id="hotelPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Sign In Modal -->
+  <div class="backdrop" id="loginModal" role="dialog" aria-modal="true" aria-label="Sign in">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Sign in to EasyLodging</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginName">Full Name</label>
+          <input id="loginName" type="text" placeholder="e.g., Ali Raza" required />
+        </div>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/set3.js"></script>
+</body>
+</html>
