@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospitality, Staff, Guard &amp; Chef — EasyLodging</title>
+  <link rel="stylesheet" href="css/set4.css" />
+</head>
+<body data-page="hospitality">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./saved.html">
+        <img class="brand-logo" src="images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span>
+      </a>
+
+      <nav class="nav-center" id="navCenter" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="./saved.html">Saved Stays</a></li>
+          <li><a class="nav-link" href="./profile.html">Profile &amp; Preferences</a></li>
+          <li><a class="nav-link" href="./reviews.html">Reviews &amp; Ratings</a></li>
+          <li><a class="nav-link active" href="./hospitality.html">Hospitality &amp; Hotels</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
+          💱 <span data-curr-label>PKR</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
+        <button class="login-btn" type="button" data-login-trigger>Sign in</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Hospitality Directory &amp; Hotel Teams</h1>
+        <p class="page-subtitle">Explore every partner hotel sub-page to view its dedicated Hospitality Staff, 24/7 Security Guard, and Executive Chef &amp; Culinary Menus.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" href="./saved.html">← Back to Saved Stays</a>
+        <a class="btn btn-teal btn-sm" href="./profile.html">💱 Currency (<span data-curr-label>PKR</span>)</a>
+      </div>
+    </div>
+
+    <div class="filter-chips-bar" id="hospitalityCityChips" role="tablist" aria-label="Filter Hotels by City"></div>
+
+    <div class="section-label">
+      <span>Partner Hotels — Click Any Hotel to Open Its Hospitality Sub-Page</span>
+    </div>
+    <section class="saved-grid" id="hospitalityHotelsGrid"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/set4.js"></script>
+</body>
+</html>
