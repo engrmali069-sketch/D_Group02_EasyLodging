@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details — EasyLodging</title>
+  <link rel="stylesheet" href="css/set2.css" />
+</head>
+<body data-page="property">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./property.html">
+        <img class="brand-logo" src="images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span>
+      </a>
+      <nav aria-label="Booking Pages">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="./property.html">1. Property Details</a></li>
+          <li><a class="nav-link " href="./rooms.html">2. Room Categories</a></li>
+          <li><a class="nav-link " href="./checkout.html">3. Checkout &amp; Payment</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 Night</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-top">
+      <strong style="color:var(--primary);">Step 1 of 3 — Property Overview</strong>
+      <select id="hotelSwitcher" class="hotel-switcher" aria-label="Switch Property"></select>
+    </div>
+
+    <div class="stepper" aria-label="Booking Progress">
+      <a class="step active" href="./property.html"><span class="step-num">1</span> Property Details</a>
+      <div class="step-line"></div>
+      <a class="step" href="./rooms.html"><span class="step-num">2</span> Room Categories &amp; Add-ons</a>
+      <div class="step-line"></div>
+      <a class="step" href="./checkout.html"><span class="step-num">3</span> Checkout &amp; Payment</a>
+    </div>
+
+    <div class="layout-grid">
+      <section>
+        <div class="gallery-banner" id="bannerTrigger">
+          <img id="bannerImg" src="images/hotel-1-exterior.jpg" alt="Hotel Banner" />
+          <span class="gallery-badge">🔍 View Full Gallery</span>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+
+        <h1 class="section-title" id="hotelName" style="font-size:1.7rem;">The Grand Skyline Hotel</h1>
+        <div class="meta-row">
+          <span id="hotelCity">Islamabad</span>
+          <span id="hotelRating">4.9 ★</span>
+          <span class="badge-free">✓ Free cancellation</span>
+        </div>
+
+        <h2 class="section-title">Overview</h2>
+        <p id="hotelOverview" style="color:var(--text-muted);"></p>
+
+        <h2 class="section-title">Amenities</h2>
+        <div class="amenities-grid">
+          <div class="amenity-item">📶 Wi-Fi</div>
+          <div class="amenity-item">🥐 Breakfast</div>
+          <div class="amenity-item">🅿️ Parking</div>
+          <div class="amenity-item">❄️ AC</div>
+          <div class="amenity-item">🏊 Pool</div>
+          <div class="amenity-item">🧺 Laundry</div>
+        </div>
+      </section>
+
+      <aside class="card sticky-card hide-mobile">
+        <h3 id="cardHotelName" style="margin-bottom:6px;">The Grand Skyline Hotel</h3>
+        <div class="price-head">
+          <span class="price-big" id="ratePerNight">PKR 28,500 / night</span>
+        </div>
+        <span class="badge-free">✓ Free cancellation</span>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="checkin">Check-in</label>
+            <input type="date" id="checkin" />
+          </div>
+          <div class="field">
+            <label for="checkout">Check-out</label>
+            <input type="date" id="checkout" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+
+        <div class="summary-row">
+          <span id="nightsLabel">Nights × 2</span>
+          <span>Includes taxes</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="cardTotal">PKR 57,000</span>
+        </div>
+
+        <a class="btn btn-primary btn-block" href="./rooms.html">Check Room Categories →</a>
+      </aside>
+    </div>
+  </main>
+
+  <div class="mobile-sticky-bar">
+    <div>
+      <strong id="mobileRate" style="color:var(--primary);">PKR 28,500 / night</strong>
+      <div style="font-size:0.78rem;color:var(--text-muted);">Free cancellation</div>
+    </div>
+    <a class="btn btn-primary" href="./rooms.html">Check Rooms →</a>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lbClose" type="button" aria-label="Close">×</button>
+      <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+      <img id="lightboxImg" src="" alt="Expanded gallery view" />
+      <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <script src="js/set2.js"></script>
+</body>
+</html>
