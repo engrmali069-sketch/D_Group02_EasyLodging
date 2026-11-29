@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Host Dashboard — EasyLodging Host</title>
-  <link rel="stylesheet" href="css/set5.css" />
+  <title>Booking Confirmation — EasyLodging</title>
+  <link rel="stylesheet" href="css/set3.css" />
 </head>
-<body data-page="dashboard">
+<body data-page="confirmation">
   <header class="navbar">
     <div class="container nav-inner">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./confirmation.html">
         <img class="brand-logo" src="images/logo.png" alt="EasyLodging Logo" />
-        Easy<span>Lodging</span> <span class="host-badge">Host</span>
+        Easy<span>Lodging</span>
       </a>
 
-      <nav class="nav-center" id="navCenter" aria-label="Host Navigation">
+      <nav class="nav-center" id="navCenter" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a class="nav-link active" href="./index.html">Dashboard</a></li>
-          <li><a class="nav-link " href="./add-edit.html">Listings</a></li>
-          <li><a class="nav-link " href="./bookings.html">Bookings</a></li>
-          <li><a class="nav-link " href="./help.html">Help</a></li>
+          <li><a class="nav-link active" href="./confirmation.html">Confirmation</a></li>
+          <li><a class="nav-link " href="./bookings.html">My Bookings</a></li>
+          <li><a class="nav-link " href="./modify.html">Modify / Cancel</a></li>
+          <li><button class="nav-link" type="button" data-open-book>+ Book Hotel</button></li>
         </ul>
       </nav>
 
       <div class="nav-right">
-        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
-          💱 <span data-curr-label>PKR</span>
+        <button class="icon-btn" type="button" data-open-cart aria-label="Open Booking Cart">
+          🛒 <span class="hide-xs">Cart</span> <span class="cart-badge" data-cart-count>0</span>
         </button>
         <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
-        <button class="login-btn" type="button" data-host-trigger>Host Sign in</button>
+        <button class="login-btn" type="button" data-login-trigger>Sign in</button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -37,107 +37,132 @@
   <main class="container">
     <div class="page-header">
       <div>
-        <h1 class="page-title">Host Dashboard</h1>
-        <p class="page-subtitle">Manage your properties, toggle availability, and track estimated PKR payouts.</p>
+        <h1 class="page-title">Booking Confirmation</h1>
+        <p class="page-subtitle">Your reservation is locked in. Manage or print your itinerary anytime.</p>
       </div>
-      <a class="btn btn-primary" href="./add-edit.html">+ Add New Property</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-teal" type="button" data-open-book>+ Book Another Stay</button>
+        <button class="btn btn-outline" type="button" data-open-cart>🛒 View Cart (<span data-cart-count>0</span>)</button>
+      </div>
     </div>
 
-    <!-- 4 KPI Cards -->
-    <section class="kpi-grid" aria-label="Host Key Metrics">
-      <div class="kpi-card">
-        <div class="kpi-label">Active Listings</div>
-        <div class="kpi-value" id="kpiActive">3</div>
-        <div class="kpi-sub" id="kpiActiveSub">3 total properties listed</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Upcoming Nights</div>
-        <div class="kpi-value" id="kpiNights">43 nights</div>
-        <div class="kpi-sub">Next 30 days</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Est. Payout (<span data-curr-label>PKR</span>)</div>
-        <div class="kpi-value" id="kpiPayout">PKR 1,685,500</div>
-        <div class="kpi-sub">Direct IBAN / Raast payout</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Avg Rating</div>
-        <div class="kpi-value" id="kpiRating">★ 4.9</div>
-        <div class="kpi-sub">Superhost standing</div>
-      </div>
-    </section>
-
-    <!-- Property Table & Mobile Cards -->
-    <section class="table-card">
-      <div class="table-toolbar">
-        <div class="filter-pills">
-          <button type="button" class="pill-btn active" data-status-filter="ALL">All Properties</button>
-          <button type="button" class="pill-btn" data-status-filter="ACTIVE">Active</button>
-          <button type="button" class="pill-btn" data-status-filter="PAUSED">Paused</button>
+    <div class="layout-2col">
+      <!-- Left: Status + Reference + Hotel Photo -->
+      <section class="card">
+        <div class="confirm-top-bar">
+          <div class="confirm-badges">
+            <span class="status-pill status-confirmed" id="confStatus">✓ Confirmed</span>
+            <span class="ref-chip" id="confRef">Ref: EL-90514</span>
+          </div>
+          <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Instant Confirmation</span>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="resetDemoPropsBtn">↺ Restore Default Listings</button>
-      </div>
 
-      <table class="prop-table">
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>City</th>
-            <th>Nightly <span data-curr-label>PKR</span></th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="propTableBody"></tbody>
-      </table>
+        <div class="img-frame img-hero">
+          <img id="confImg" src="images/hotel-1-exterior.jpg" alt="Hotel Exterior" />
+        </div>
 
-      <div class="mobile-prop-cards" id="mobilePropCards"></div>
+        <div class="hotel-meta-block">
+          <h2 id="confHotelName">The Grand Skyline Hotel</h2>
+          <div class="meta-sub">
+            <span id="confCity">Islamabad · Blue Area</span>
+            <span id="confRating">4.9 ★ (312)</span>
+          </div>
+        </div>
+      </section>
 
-      <div class="table-footer">
-        <span id="tableSummaryText">3 properties listed · Status toggle = Active / Paused</span>
-        <a href="./add-edit.html" style="color:var(--primary);font-weight:700;">+ Add another property →</a>
-      </div>
-    </section>
+      <!-- Right: Stay Summary + Quick Action Buttons -->
+      <aside class="card">
+        <h2 style="font-size:1.25rem;font-weight:800;">Stay Summary</h2>
+        <div class="summary-list">
+          <div class="summary-row"><span>Check-in</span><strong id="sumCheckin">-</strong></div>
+          <div class="summary-row"><span>Check-out</span><strong id="sumCheckout">-</strong></div>
+          <div class="summary-row"><span>Room type</span><strong id="sumRoom">-</strong></div>
+          <div class="summary-row"><span>Nights &amp; Guests</span><strong id="sumNightsGuests">-</strong></div>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="price-val" id="sumTotal">PKR 0</span>
+        </div>
+
+        <div class="email-notice">
+          <span>✉️</span>
+          <span id="confEmailText">Confirmation sent to email</span>
+        </div>
+
+        <div class="action-stack">
+          <a class="btn btn-primary btn-block" href="./bookings.html">View in My Bookings</a>
+          <div class="action-row">
+            <a class="btn btn-outline" id="modifyLink" href="./modify.html">Modify / Cancel</a>
+            <button class="btn btn-outline" id="printBtn" type="button">🖨️ Print</button>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
 
-  <!-- Mobile Bottom Bar (Host · Listings · Trips · Help · Profile) -->
-  <nav class="mobile-bottom-nav" aria-label="Mobile Host Navigation">
-    <a class="mb-item active" href="./index.html"><span>🏠</span><span>Host</span></a>
-    <a class="mb-item " href="./add-edit.html"><span>➕</span><span>Listings</span></a>
-    <a class="mb-item " href="./bookings.html"><span>📅</span><span>Trips</span></a>
-    <a class="mb-item " href="./help.html"><span>❓</span><span>Help</span></a>
-    <button class="mb-item" type="button" data-host-trigger><span>👤</span><span>Profile</span></button>
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a class="mb-item active" href="./confirmation.html"><span>✓</span><span>Confirm</span></a>
+    <a class="mb-item " href="./bookings.html"><span>🧳</span><span>Trips</span></a>
+    <a class="mb-item " href="./modify.html"><span>✏️</span><span>Modify</span></a>
+    <button class="mb-item" type="button" data-open-cart><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <button class="mb-item" type="button" data-login-trigger><span>👤</span><span>Sign in</span></button>
   </nav>
 
-  <!-- Host Account / Sign In Modal -->
-  <div class="backdrop" id="hostProfileModal" role="dialog" aria-modal="true" aria-label="Host Account">
-    <div class="modal-box">
+  <!-- Booking Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Booking Cart">
+    <div class="drawer-panel">
       <div class="modal-head">
-        <h3>Host Account &amp; Payout Profile</h3>
+        <h3>🛒 Booking Cart</h3>
         <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
       </div>
-      <form id="hostProfileForm">
+      <div class="cart-items" id="cartItemsList"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <div class="summary-total" style="padding:6px 0 14px;">
+          <span>Cart Total</span>
+          <span class="price-val" id="cartTotalPKR">PKR 0</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="cartCheckoutBtn" type="button">Confirm &amp; Book All →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Book Hotel Modal (All 5 Hotel Pictures) -->
+  <div class="backdrop" id="quickBookModal" role="dialog" aria-modal="true" aria-label="Book a Hotel">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>Book a Hotel</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);">Choose any property to book immediately or add to your cart.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hotel-picker-grid" id="hotelPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Sign In Modal -->
+  <div class="backdrop" id="loginModal" role="dialog" aria-modal="true" aria-label="Sign in">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Sign in to EasyLodging</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="loginForm">
         <div class="field">
-          <label for="hostNameInput">Host Full Name</label>
-          <input id="hostNameInput" type="text" placeholder="Enter your host name" required />
+          <label for="loginName">Full Name</label>
+          <input id="loginName" type="text" placeholder="e.g., Ali Raza" required />
         </div>
         <div class="field">
-          <label for="hostEmailInput">Host Email Address</label>
-          <input id="hostEmailInput" type="email" placeholder="you@example.com" required />
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
         </div>
-        <div class="field">
-          <label for="hostIbanInput">Payout Bank IBAN / Raast ID (PKR)</label>
-          <input id="hostIbanInput" type="text" placeholder="PK36SCBL0000001123456702" />
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" style="flex:1;" type="submit">Save &amp; Sign in</button>
-          <button class="btn btn-danger-outline" id="hostSignOutBtn" type="button">Sign out</button>
-        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
       </form>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/set5.js"></script>
+  <script src="js/set3.js"></script>
 </body>
 </html>
