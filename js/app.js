@@ -1,3 +1,4 @@
+const IMG_BASE = window.location.pathname.includes('/pages/') ? '../' : '';
 /* ===== CURRENCY EXCHANGE & NIGHT THEME CONFIG ===== */
 const CURRENCIES = {
   USD: { symbol: '$', rate: 1, label: 'USD ($)' },
@@ -15,7 +16,7 @@ const CITIES = [
     region: 'Northern Valleys',
     stays: 42,
     minPrice: 68,
-    image: 'images/city-hunza.jpg',
+    image: IMG_BASE + 'images/city-hunza.jpg',
     tagline: 'Snow-capped peaks, turquoise rivers & alpine wooden lodges'
   },
   {
@@ -24,7 +25,7 @@ const CITIES = [
     region: 'Urban Hubs',
     stays: 86,
     minPrice: 95,
-    image: 'images/city-islamabad.jpg',
+    image: IMG_BASE + 'images/city-islamabad.jpg',
     tagline: 'Modern skyline avenues framed by the lush Margalla Hills'
   },
   {
@@ -33,7 +34,7 @@ const CITIES = [
     region: 'Heritage Centers',
     stays: 74,
     minPrice: 72,
-    image: 'images/city-lahore.jpg',
+    image: IMG_BASE + 'images/city-lahore.jpg',
     tagline: 'Historic Mughal landmarks, glowing nights & boutique stays'
   },
   {
@@ -42,7 +43,7 @@ const CITIES = [
     region: 'Northern Valleys',
     stays: 34,
     minPrice: 75,
-    image: 'images/city-skardu.jpg',
+    image: IMG_BASE + 'images/city-skardu.jpg',
     tagline: 'Emerald pine valleys, glacier rivers & serene mountain chalets'
   },
   {
@@ -51,7 +52,7 @@ const CITIES = [
     region: 'Urban Hubs',
     stays: 65,
     minPrice: 88,
-    image: 'images/city-karachi.jpg',
+    image: IMG_BASE + 'images/city-karachi.jpg',
     tagline: 'Vibrant coastal nightlife, business towers & sea-view resorts'
   },
   {
@@ -60,7 +61,7 @@ const CITIES = [
     region: 'Heritage Centers',
     stays: 24,
     minPrice: 58,
-    image: 'images/city-multan.jpg',
+    image: IMG_BASE + 'images/city-multan.jpg',
     tagline: 'Red-brick courtyards, lantern-lit arches & timeless hospitality'
   }
 ];
@@ -76,7 +77,7 @@ const LODGINGS = [
     stars: 5,
     price: 185,
     amenities: ['Wi-Fi', 'Pool', 'Parking', 'Breakfast'],
-    image: 'images/hotel-1.jpg'
+    image: IMG_BASE + 'images/hotel-1.jpg'
   },
   {
     id: 'h2',
@@ -88,7 +89,7 @@ const LODGINGS = [
     stars: 5,
     price: 170,
     amenities: ['Wi-Fi', 'Pool', 'Parking', 'Breakfast'],
-    image: 'images/hotel-2.jpg'
+    image: IMG_BASE + 'images/hotel-2.jpg'
   },
   {
     id: 'h3',
@@ -100,7 +101,7 @@ const LODGINGS = [
     stars: 5,
     price: 135,
     amenities: ['Wi-Fi', 'Breakfast', 'Parking'],
-    image: 'images/hotel-3.jpg'
+    image: IMG_BASE + 'images/hotel-3.jpg'
   },
   {
     id: 'h4',
@@ -112,7 +113,7 @@ const LODGINGS = [
     stars: 5,
     price: 210,
     amenities: ['Wi-Fi', 'Pool', 'Parking', 'Breakfast'],
-    image: 'images/hotel-4.jpg'
+    image: IMG_BASE + 'images/hotel-4.jpg'
   },
   {
     id: 'h5',
@@ -124,7 +125,7 @@ const LODGINGS = [
     stars: 4,
     price: 140,
     amenities: ['Wi-Fi', 'Breakfast', 'Parking'],
-    image: 'images/hotel-5.jpg'
+    image: IMG_BASE + 'images/hotel-5.jpg'
   },
   {
     id: 'h6',
@@ -136,7 +137,7 @@ const LODGINGS = [
     stars: 4,
     price: 115,
     amenities: ['Wi-Fi', 'Parking', 'Breakfast'],
-    image: 'images/hotel-6.jpg'
+    image: IMG_BASE + 'images/hotel-6.jpg'
   }
 ];
 
@@ -715,3 +716,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearchResultsPage();
   initLoginPage();
 });
+
