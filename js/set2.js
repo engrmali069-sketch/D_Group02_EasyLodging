@@ -1,3 +1,11 @@
+// Resolve local image paths from this script so root and nested pages both work.
+const imageRoot = new URL('../', document.currentScript.src);
+function resolveImage(path) {
+  const value = String(path || '');
+  const local = value.replace(/^(\.\.?\/)+/, '');
+  return local.startsWith('images/') ? new URL(local, imageRoot).href : value;
+}
+
 /* ===== EASYLODGING SET 2 (v3) — SHARED STATE, 4 ROOM CATEGORIES & BOOKING ENGINE ===== */
 const HOTELS = {
   h1: {
@@ -208,16 +216,16 @@ function initPropertyPage() {
 
   const bannerImg = document.getElementById('bannerImg');
   const thumbsEl = document.getElementById('galleryThumbs');
-  bannerImg.src = hotel.images[0];
+  bannerImg.src = resolveImage(hotel.images[0]);
   thumbsEl.innerHTML = hotel.images.slice(1, 5).map((src, idx) => `
     <button class="thumb-btn" type="button" data-idx="${idx + 1}">
-      <img src="${src}" alt="${hotel.name} room photo ${idx + 1}" />
+      <img src="${resolveImage(src)}" alt="${hotel.name} room photo ${idx + 1}" />
     </button>
   `).join('');
 
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightboxImg');
-  const openLb = (i) => { lbIndex = i; lbImg.src = hotel.images[lbIndex]; lb.classList.add('open'); };
+  const openLb = (i) => { lbIndex = i; lbImg.src = resolveImage(hotel.images[lbIndex]); lb.classList.add('open'); };
   document.getElementById('bannerTrigger').addEventListener('click', () => openLb(0));
   thumbsEl.querySelectorAll('.thumb-btn').forEach((b) =>
     b.addEventListener('click', () => openLb(Number(b.dataset.idx)))
@@ -270,7 +278,7 @@ function initRoomsPage() {
       return `
         <article class="room-card ${sel ? 'selected' : ''}">
           <div class="room-img-wrap" data-zoom-img="${r.img}" title="Click to enlarge room photo">
-            <img src="${r.img}" alt="${r.name}" />
+            <img src="${resolveImage(r.img)}" alt="${r.name}" />
             
           </div>
           <div class="room-info">
@@ -298,7 +306,7 @@ function initRoomsPage() {
     roomList.querySelectorAll('[data-zoom-img]').forEach((wrap) => {
       wrap.addEventListener('click', () => {
         if (lb && lbImg) {
-          lbImg.src = wrap.dataset.zoomImg;
+          lbImg.src = resolveImage(wrap.dataset.zoomImg);
           lb.classList.add('open');
         }
       });

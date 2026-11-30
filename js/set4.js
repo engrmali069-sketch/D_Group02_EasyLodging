@@ -1,3 +1,11 @@
+// Resolve local image paths from this script so root and nested pages both work.
+const imageRoot = new URL('../', document.currentScript.src);
+function resolveImage(path) {
+  const value = String(path || '');
+  const local = value.replace(/^(\.\.?\/)+/, '');
+  return local.startsWith('images/') ? new URL(local, imageRoot).href : value;
+}
+
 /* ===== EASYLODGING SET 4 (PAGES 10–12) — WISHLISTS, LIVE CURRENCY, PROFILE & PERSISTENT REVIEWS ===== */
 const CURRENCIES = {
   PKR: { symbol: 'PKR ', rate: 1, label: 'PKR — Pakistani Rupee' },
@@ -328,7 +336,7 @@ function initSavedPage() {
       return `
         <button type="button" class="collection-card ${activeCollection === c.id ? 'active' : ''}" data-filter="${c.id}">
           <div class="img-frame img-collection">
-            <img src="${c.img}" alt="${c.name}" />
+            <img src="${resolveImage(c.img)}" alt="${c.name}" />
           </div>
           <div class="collection-body">
             <h3>${c.name}</h3>
@@ -376,7 +384,7 @@ function initSavedPage() {
       return `
         <article class="hotel-card">
           <div class="img-frame img-hotel">
-            <img src="${s.img}" alt="${s.name}" />
+            <img src="${resolveImage(s.img)}" alt="${s.name}" />
           </div>
           <div class="hotel-card-body">
             <div class="hotel-card-top">
@@ -426,7 +434,7 @@ function initSavedPage() {
       btn.addEventListener('click', () => {
         activeBookStay = stays.find((x) => x.id === btn.dataset.bookStay);
         if (!activeBookStay) return;
-        document.getElementById('bookImg').src = activeBookStay.img;
+        document.getElementById('bookImg').src = resolveImage(activeBookStay.img);
         document.getElementById('bookHotelName').textContent = activeBookStay.name;
         document.getElementById('bookHotelMeta').textContent = `${activeBookStay.city} · ${activeBookStay.rating} · ${activeBookStay.room}`;
         updateBookModalTotal();
@@ -623,7 +631,7 @@ function initReviewsPage() {
           <div class="review-head">
             <div class="reviewer-id">
               <div class="reviewer-avatar">
-                ${r.isUser ? `<img src="images/profile-boy.jpg" alt="${r.author}" />` : initials}
+                ${r.isUser ? `<img src="${resolveImage('images/profile-boy.jpg')}" alt="${r.author}" />` : initials}
               </div>
               <div>
                 <strong>${r.author}</strong>
@@ -852,7 +860,7 @@ function renderHospitalityDirectory() {
     return `
       <article class="stay-card">
         <div class="stay-media">
-          <img src="${hotel.img}" alt="${hotel.name}" />
+          <img src="${resolveImage(hotel.img)}" alt="${hotel.name}" />
           <span class="stay-badge">${hotel.rating}</span>
         </div>
         <div class="stay-body">
@@ -888,7 +896,7 @@ function renderHotelSubpage() {
 
   const renderCards = (items, badgeLabel, badgeClass) => items.map((item) => `
     <article class="hosp-card ${item.isMenu ? 'menu-card' : ''}">
-      <img src="${item.img}" alt="${item.name}" />
+      <img src="${resolveImage(item.img)}" alt="${item.name}" />
       <div class="hosp-card-body">
         <div><span class="role-badge ${badgeClass}">${badgeLabel}</span></div>
         <h3 class="hosp-card-title">${item.name}</h3>
@@ -904,7 +912,7 @@ function renderHotelSubpage() {
     </div>
 
     <section class="hotel-hero-banner">
-      <img src="${hotel.img}" alt="${hotel.name}" />
+      <img src="${resolveImage(hotel.img)}" alt="${hotel.name}" />
       <div class="hotel-hero-info">
         <div><span class="role-badge">Verified EasyLodging Hotel Sub-Page</span></div>
         <h1 class="page-title">${hotel.name}</h1>
