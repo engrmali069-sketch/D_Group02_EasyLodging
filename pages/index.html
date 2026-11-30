@@ -3,164 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saved Stays &amp; Wishlists — EasyLodging</title>
-  <link rel="stylesheet" href="../css/set4.css" />
+  <title>EasyLodging — More Than a Stay</title>
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body data-page="saved">
+<body>
+  <div class="vip-strip" id="vipStrip"></div>
   <header class="navbar">
     <div class="container nav-inner">
-      <a class="brand" href="./saved.html">
+      <a class="brand" href="../index.html">
         <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
-        Easy<span>Lodging</span>
+        <span class="brand-name">Easy<span>Lodging</span></span>
       </a>
-
-      <nav class="nav-center" id="navCenter" aria-label="Main Navigation">
+      <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a class="nav-link active" href="./saved.html">Saved Stays</a></li>
-          <li><a class="nav-link " href="./profile.html">Profile &amp; Preferences</a></li>
-          <li><a class="nav-link " href="./reviews.html">Reviews &amp; Ratings</a></li>
-          <li><a class="nav-link " href="./hospitality.html">Hospitality &amp; Hotels</a></li>
+          <li><a class="nav-link active" href="../index.html">Home</a></li>
+          <li><a class="nav-link " href="explore.html">Explore Cities</a></li>
+          <li><a class="nav-link " href="search.html">Search Stays</a></li>
+          <li><a class="nav-link" href="#" onclick="openTripsModal(); return false;">Trips</a></li>
         </ul>
       </nav>
-
-      <div class="nav-right">
-        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
-          💱 <span data-curr-label>PKR</span>
-        </button>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
-        <button class="login-btn" type="button" data-login-trigger>Sign in</button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
-      </div>
+      <div class="nav-actions" id="authSlot"></div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="page-header">
-      <div>
-        <h1 class="page-title">Saved Stays &amp; Wishlists</h1>
-        <p class="page-subtitle">Organize your favorite hotels into custom lists and book anytime.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-outline btn-sm" id="restoreAllTopBtn" type="button">↺ Restore All Stays</button>
-        <a class="btn btn-teal btn-sm" href="./profile.html">💱 Change Currency (<span data-curr-label>PKR</span>)</a>
-      </div>
-    </div>
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-badge">EasyLodging • Stay • Explore • Belong</span>
+      <h1>More Than a Stay — Find Your Next Escape</h1>
+      <p>Book handpicked mountain lodges in Hunza, luxury towers in Islamabad, and Mughal heritage courtyards in Lahore.</p>
 
-    <!-- Collection Filter Buttons + "+ New List" -->
-    <div class="filter-chips-bar" id="collectionChips" role="tablist" aria-label="Wishlist Collections"></div>
-
-    <!-- Visual Collections Showcase with Hotel Pictures -->
-    <div class="section-label">
-      <span>Your Collections</span>
-    </div>
-    <section class="collections-grid" id="collectionsGrid"></section>
-
-    <!-- Saved Hotel Cards Grid -->
-    <div class="section-label">
-      <span>Saved Hotels</span>
-    </div>
-    <section class="saved-grid" id="savedStaysGrid"></section>
-  </main>
-
-  <!-- Create New List Modal -->
-  <div class="backdrop" id="newListModal" role="dialog" aria-modal="true" aria-label="Create New List">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Create New List</h3>
-        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
-      </div>
-      <form id="newListForm">
-        <div class="field">
-          <label for="newListName">Collection / List Name</label>
-          <input id="newListName" type="text" placeholder="e.g., Northern Valley Trips" required />
-        </div>
-        <div class="field">
-          <label>Choose Collection Cover Photo</label>
-          <div class="cover-picker">
-            <button type="button" class="cover-opt selected" data-cover="images/collection-1.jpg"><img src="../images/collection-1.jpg" alt="Cover 1" /></button>
-            <button type="button" class="cover-opt" data-cover="images/collection-2.jpg"><img src="../images/collection-2.jpg" alt="Cover 2" /></button>
-            <button type="button" class="cover-opt" data-cover="images/hotel-1.jpg"><img src="../images/hotel-1.jpg" alt="Cover 3" /></button>
-            <button type="button" class="cover-opt" data-cover="images/hotel-2.jpg"><img src="../images/hotel-2.jpg" alt="Cover 4" /></button>
+      <div class="search-bar">
+        <div class="search-field" id="destField">
+          <label for="destInput">Where to?</label>
+          <input id="destInput" type="text" placeholder="Search city or valley..." autocomplete="off" />
+          <div class="popover">
+            <div class="popover-title">Suggested Destinations</div>
+            <div class="suggestion-list">
+              <button class="suggestion-item" type="button" data-city="Hunza Valley">Hunza Valley <span>Northern Valleys</span></button>
+              <button class="suggestion-item" type="button" data-city="Islamabad">Islamabad <span>Urban Hubs</span></button>
+              <button class="suggestion-item" type="button" data-city="Lahore">Lahore <span>Heritage Centers</span></button>
+              <button class="suggestion-item" type="button" data-city="Karachi">Karachi <span>Urban Hubs</span></button>
+            </div>
           </div>
         </div>
-        <button class="btn btn-primary btn-block" type="submit">+ Create List</button>
-      </form>
-    </div>
-  </div>
 
-  <!-- Property Details & Quick Book Modal (State 1) -->
-  <div class="backdrop" id="bookStayModal" role="dialog" aria-modal="true" aria-label="Book Saved Stay">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Property Details &amp; Booking</h3>
-        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
-      </div>
-      <div class="img-frame img-hotel" style="margin-bottom:14px;">
-        <img id="bookImg" src="../images/hotel-1.jpg" alt="Hotel" />
-      </div>
-      <h3 id="bookHotelName" style="font-size:1.15rem;font-weight:800;">Hotel Name</h3>
-      <p id="bookHotelMeta" style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;"></p>
-      <form id="confirmQuickBookForm">
-        <div class="field-grid">
-          <div class="field">
-            <label for="bookNights">Nights</label>
-            <select id="bookNights">
-              <option value="1">1 Night</option>
-              <option value="2" selected>2 Nights</option>
-              <option value="3">3 Nights</option>
-              <option value="5">5 Nights</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="bookGuests">Guests</label>
-            <select id="bookGuests">
-              <option value="1">1 Guest</option>
-              <option value="2" selected>2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-            </select>
+        <div class="search-field" id="dateField">
+          <label>Check-in / Check-out</label>
+          <div class="search-display" id="dateDisplay">Select dates</div>
+          <div class="popover" onclick="event.stopPropagation()">
+            <div class="popover-title">Choose Your Dates</div>
+            <div class="date-grid">
+              <div><label for="checkinInput">Check-in</label><input id="checkinInput" type="date" /></div>
+              <div><label for="checkoutInput">Check-out</label><input id="checkoutInput" type="date" /></div>
+            </div>
           </div>
         </div>
-        <div class="rate-preview-box">
-          <span style="font-weight:700;">Estimated Total</span>
-          <strong id="bookTotalVal" style="font-size:1.25rem;color:var(--primary);">PKR 57,000</strong>
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">Confirm Instant Booking</button>
-      </form>
-    </div>
-  </div>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <a class="mb-item active" href="./saved.html"><span>❤️</span><span>Saved</span></a>
-    <a class="mb-item " href="./profile.html"><span>👤</span><span>Profile</span></a>
-    <a class="mb-item " href="./reviews.html"><span>★</span><span>Reviews</span></a>
-    <button class="mb-item" type="button" data-cycle-currency><span>💱</span><span data-curr-label>PKR</span></button>
-    <button class="mb-item" type="button" data-login-trigger><span>🔑</span><span>Sign in</span></button>
+        <div class="search-field" id="guestField">
+          <label>Guests &amp; Rooms</label>
+          <div class="search-display" id="guestDisplay">2 Adults · 0 Children · 1 Room</div>
+          <div class="popover" onclick="event.stopPropagation()">
+            <div class="popover-title">Travelers</div>
+            <div class="stepper-row">
+              <span>Adults</span>
+              <div class="stepper-controls">
+                <button class="stepper-btn" type="button" onclick="adjustGuest('adults', -1, event)">−</button>
+                <strong id="count-adults">2</strong>
+                <button class="stepper-btn" type="button" onclick="adjustGuest('adults', 1, event)">+</button>
+              </div>
+            </div>
+            <div class="stepper-row">
+              <span>Children</span>
+              <div class="stepper-controls">
+                <button class="stepper-btn" type="button" onclick="adjustGuest('children', -1, event)">−</button>
+                <strong id="count-children">0</strong>
+                <button class="stepper-btn" type="button" onclick="adjustGuest('children', 1, event)">+</button>
+              </div>
+            </div>
+            <div class="stepper-row">
+              <span>Rooms</span>
+              <div class="stepper-controls">
+                <button class="stepper-btn" type="button" onclick="adjustGuest('rooms', -1, event)">−</button>
+                <strong id="count-rooms">1</strong>
+                <button class="stepper-btn" type="button" onclick="adjustGuest('rooms', 1, event)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary search-submit" id="searchTriggerBtn" type="button">Search Stays</button>
+      </div>
+
+      <div class="search-error" id="searchError">Please enter or select a destination first.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Featured Destinations</h2>
+          <p>Explore Northern Valleys, Urban Hubs, and Heritage Centers</p>
+        </div>
+        <a class="btn btn-outline" href="explore.html">View All Cities</a>
+      </div>
+      <div class="grid-3 mobile-swipe" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Trending Hotels &amp; Lodgings</h2>
+          <p>Top-rated luxury suites, towers, and boutique courtyards</p>
+        </div>
+        <a class="btn btn-outline" href="search.html">Browse All Hotels</a>
+      </div>
+      <div class="grid-3" id="trendingGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="vip-promo">
+        <div>
+          <span class="vip-chip">EASYLODGING VIP CLUB</span>
+          <h3>Unlock 20% Off Every Luxury Stay</h3>
+          <p>Sign in with your VIP Member pass to get instant 20% savings across all 5-star hotels, complimentary early check-in, and priority concierge support.</p>
+        </div>
+        <a class="btn btn-vip" href="login.html?tab=vip">👑 VIP Member Login</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging" />
+        <span class="brand-name" style="color:#fff;">Easy<span>Lodging</span></span>
+      </div>
+      <p style="font-size:0.88rem;">© 2026 EasyLodging. Stay • Explore • Belong.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-tab-bar" aria-label="Mobile Navigation">
+    <a class="tab-item active" href="../index.html"><span>🏠</span>Home</a>
+    <a class="tab-item " href="explore.html"><span>🗺️</span>Explore</a>
+    <a class="tab-item " href="search.html"><span>🔍</span>Search</a>
+    <a class="tab-item " href="login.html"><span>👑</span>Login</a>
   </nav>
 
-  <!-- Sign In Modal -->
-  <div class="backdrop" id="loginModal" role="dialog" aria-modal="true" aria-label="Sign in">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Sign in to EasyLodging</h3>
-        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
-      </div>
-      <form id="loginForm">
-        <div class="field">
-          <label for="loginName">Full Name</label>
-          <input id="loginName" type="text" placeholder="e.g., Ali Raza" required />
-        </div>
-        <div class="field">
-          <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" placeholder="ali.raza@example.com" required />
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
-      </form>
+  <div class="modal-backdrop" id="tripsModal">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="closeTripsModal()">✕</button>
+      <h3 style="margin-bottom:14px;">My Trips &amp; Saved Stays</h3>
+      <div id="tripsList"></div>
     </div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../js/set4.js"></script>
+  <script src="../js/app.js"></script>
 </body>
 </html>

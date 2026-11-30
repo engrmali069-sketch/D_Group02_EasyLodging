@@ -1,4 +1,4 @@
-const IMG_BASE = window.location.pathname.includes('/pages/') ? '../' : '';
+const IMG_BASE = new URL('../', document.currentScript.src).href;
 /* ===== CURRENCY EXCHANGE & NIGHT THEME CONFIG ===== */
 const CURRENCIES = {
   USD: { symbol: '$', rate: 1, label: 'USD ($)' },

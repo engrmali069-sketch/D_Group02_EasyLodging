@@ -1,3 +1,12 @@
+// Resolve persisted and new property photos relative to the project root.
+const hostImageRoot = new URL('../', document.currentScript.src);
+function resolveHostImage(path) {
+  let local = String(path || '').replace(/^(\.\.?\/)+/, '');
+  local = local.replace('images/host-property-1.jpg', 'images/hotel-1.jpg')
+    .replace('images/host-property-3.jpg', 'images/hotel-6.jpg');
+  return local.startsWith('images/') ? new URL(local, hostImageRoot).href : local;
+}
+
 /* ===== EASYLODGING HOST — SET 5 (PAGES 13–15) FULL INTERACTIVITY & PERSISTENCE ===== */
 const CURRENCIES = {
   PKR: { symbol: 'PKR ', rate: 1 },
@@ -18,7 +27,7 @@ const DEFAULT_HOST_PROPERTIES = [
     active: true,
     nightsBooked: 18,
     rating: 4.9,
-    img: 'images/host-property-1.jpg',
+    img: 'images/hotel-1.jpg',
     amenities: ['Wi-Fi', 'Parking', 'Pool', 'Breakfast', 'AC', 'Laundry']
   },
   {
@@ -42,7 +51,7 @@ const DEFAULT_HOST_PROPERTIES = [
     active: true,
     nightsBooked: 11,
     rating: 4.9,
-    img: 'images/host-property-3.jpg',
+    img: 'images/hotel-6.jpg',
     amenities: ['Wi-Fi', 'Parking', 'AC', 'Laundry']
   }
 ];
@@ -270,7 +279,7 @@ function initDashboardPage() {
       <tr>
         <td>
           <div class="prop-cell">
-            <div class="prop-thumb"><img src="${p.img}" alt="${p.name}" /></div>
+            <div class="prop-thumb"><img src="${resolveHostImage(p.img)}" alt="${p.name}" /></div>
             <div>
               <div class="prop-title">${p.name}</div>
               <span class="prop-cat">${p.category}</span>
@@ -296,7 +305,7 @@ function initDashboardPage() {
 
     mobileCards.innerHTML = filtered.map((p) => `
       <article class="m-prop-card">
-        <img src="${p.img}" alt="${p.name}" />
+        <img src="${resolveHostImage(p.img)}" alt="${p.name}" />
         <div class="m-prop-body">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
@@ -376,7 +385,7 @@ function initEditorPage() {
   const rateInput = document.getElementById('propRate');
   const amenityBoxes = document.querySelectorAll('input[name="amenity"]');
   const photoBtns = document.querySelectorAll('.photo-choice');
-  let selectedImg = existing ? existing.img : 'images/host-property-1.jpg';
+  let selectedImg = existing ? existing.img : 'images/hotel-1.jpg';
 
   if (existing) {
     titleEl.textContent = 'Edit Property Listing';
@@ -403,7 +412,7 @@ function initEditorPage() {
     const pRate = Number(rateInput.value || 0);
     const checkedAmenities = Array.from(amenityBoxes).filter((c) => c.checked).map((c) => c.value);
 
-    document.getElementById('prevImg').src = selectedImg;
+    document.getElementById('prevImg').src = resolveHostImage(selectedImg);
     document.getElementById('prevName').textContent = pName;
     document.getElementById('prevMeta').textContent = `${pCity} · ${pCat}`;
     document.getElementById('prevRate').textContent = pRate > 0 ? `${formatMoney(pRate)} / night` : 'PKR — / night';
