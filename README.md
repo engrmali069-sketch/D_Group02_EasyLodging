@@ -7,5 +7,3 @@ Hotel booking
 * Live Website:
 * Google Form: https://docs.google.com
 
-
-
