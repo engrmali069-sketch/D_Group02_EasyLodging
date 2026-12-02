@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center &amp; Policies — EasyLodging Host</title>
+  <link rel="stylesheet" href="../css/set5.css" />
+</head>
+<body data-page="help">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./dashboard.html">
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span> <span class="host-badge">Host</span>
+      </a>
+
+      <nav class="nav-center" id="navCenter" aria-label="Host Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link " href="./dashboard.html">Dashboard</a></li>
+          <li><a class="nav-link " href="./add-edit.html">Listings</a></li>
+          <li><a class="nav-link " href="./bookings.html">Bookings</a></li>
+          <li><a class="nav-link active" href="./help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
+          💱 <span data-curr-label>PKR</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
+        <button class="login-btn" type="button" data-host-trigger>Host Sign in</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Help Center &amp; Policies</h1>
+        <p class="page-subtitle">Search host guides, review check-in &amp; ID policies, or reach EasyLodging Host Support.</p>
+      </div>
+    </div>
+
+    <div class="help-layout">
+      <!-- Left: Search + FAQ Accordion -->
+      <section>
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="helpSearchInput" type="search" placeholder="Search help topics..." aria-label="Search help topics" />
+        </div>
+
+        <div class="faq-list" id="faqAccordion"></div>
+
+        <div style="margin-top:18px;font-size:0.9rem;color:var(--text-muted);font-weight:600;">
+          Still stuck? Use the <strong>Contact Support</strong> button to message our 24/7 Pakistan Host Desk.
+        </div>
+      </section>
+
+      <!-- Right: Check-in & ID Rules Panel + Contact Support -->
+      <aside class="rules-panel">
+        <h2 style="font-size:1.15rem;font-weight:800;">Check-in &amp; ID rules</h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;">Click any policy item below to inspect full host guidelines:</p>
+
+        <ul class="rules-list">
+          <li><button type="button" class="rule-btn" data-rule-key="id"><span>🪪 Valid ID at check-in</span><span>→</span></button></li>
+          <li><button type="button" class="rule-btn" data-rule-key="times"><span>🕒 Check-in / check-out times</span><span>→</span></button></li>
+          <li><button type="button" class="rule-btn" data-rule-key="guests"><span>👥 Guest count limits</span><span>→</span></button></li>
+          <li><button type="button" class="rule-btn" data-rule-key="cancel"><span>🔄 Cancellation policy</span><span>→</span></button></li>
+          <li><button type="button" class="rule-btn" data-rule-key="payout"><span>💳 Payment &amp; refunds</span><span>→</span></button></li>
+        </ul>
+
+        <div class="rule-detail-box" id="ruleDetailBox">
+          Valid original CNIC or Passport is mandatory for all adult guests at check-in. Digital photocopies alone are not accepted.
+        </div>
+
+        <button class="btn btn-primary btn-block" id="openSupportBtn" type="button">Contact Support</button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Contact Support Modal (State 4) -->
+  <div class="backdrop" id="supportModal" role="dialog" aria-modal="true" aria-label="Contact Host Support">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Contact EasyLodging Host Support</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="supportForm">
+        <div class="field">
+          <label for="supportSubject">Topic / Subject</label>
+          <input id="supportSubject" type="text" placeholder="e.g., Payout schedule or listing verification" required />
+        </div>
+        <div class="field">
+          <label for="supportMessage">How can we help?</label>
+          <textarea id="supportMessage" rows="4" placeholder="Describe your question or booking ID..." required></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Send Message to Support</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Bar (Host · Listings · Trips · Help · Profile) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Host Navigation">
+    <a class="mb-item " href="./dashboard.html"><span>🏠</span><span>Host</span></a>
+    <a class="mb-item " href="./add-edit.html"><span>➕</span><span>Listings</span></a>
+    <a class="mb-item " href="./bookings.html"><span>📅</span><span>Trips</span></a>
+    <a class="mb-item active" href="./help.html"><span>❓</span><span>Help</span></a>
+    <button class="mb-item" type="button" data-host-trigger><span>👤</span><span>Profile</span></button>
+  </nav>
+
+  <!-- Host Account / Sign In Modal -->
+  <div class="backdrop" id="hostProfileModal" role="dialog" aria-modal="true" aria-label="Host Account">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Host Account &amp; Payout Profile</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="hostProfileForm">
+        <div class="field">
+          <label for="hostNameInput">Host Full Name</label>
+          <input id="hostNameInput" type="text" placeholder="Enter your host name" required />
+        </div>
+        <div class="field">
+          <label for="hostEmailInput">Host Email Address</label>
+          <input id="hostEmailInput" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="hostIbanInput">Payout Bank IBAN / Raast ID (PKR)</label>
+          <input id="hostIbanInput" type="text" placeholder="PK36SCBL0000001123456702" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" type="submit">Save &amp; Sign in</button>
+          <button class="btn btn-danger-outline" id="hostSignOutBtn" type="button">Sign out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/shafqat.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add / Edit Property Listing — EasyLodging Host</title>
+  <link rel="stylesheet" href="../css/set5.css" />
+</head>
+<body data-page="editor">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./dashboard.html">
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span> <span class="host-badge">Host</span>
+      </a>
+
+      <nav class="nav-center" id="navCenter" aria-label="Host Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link " href="./dashboard.html">Dashboard</a></li>
+          <li><a class="nav-link active" href="./add-edit.html">Listings</a></li>
+          <li><a class="nav-link " href="./bookings.html">Bookings</a></li>
+          <li><a class="nav-link " href="./help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
+          💱 <span data-curr-label>PKR</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
+        <button class="login-btn" type="button" data-host-trigger>Host Sign in</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="editorPageTitle">Add / Edit Property</h1>
+        <p class="page-subtitle">Fill in your property details and watch the live guest card preview update automatically.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="./dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <div class="editor-layout">
+      <!-- Left: Form Fields + Photo Selector + Amenities -->
+      <form class="card" id="listingForm">
+        <div class="field">
+          <label for="propName">Property name</label>
+          <input id="propName" type="text" placeholder="e.g., Margalla Sunset Luxury Villa" required />
+        </div>
+
+        <div class="field">
+          <label for="propCity">City / address</label>
+          <input id="propCity" type="text" placeholder="e.g., Islamabad · F-7/2" required />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="propCategory">Category</label>
+            <select id="propCategory">
+              <option value="Luxury Villa">Luxury Villa</option>
+              <option value="Mountain Cabin">Mountain Cabin</option>
+              <option value="Modern Apartment">Modern Apartment</option>
+              <option value="Boutique Hotel">Boutique Hotel</option>
+              <option value="Heritage Suite">Heritage Suite</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="propRate">Nightly rate (PKR)</label>
+            <input id="propRate" type="number" min="1000" step="500" placeholder="e.g., 35000" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Select Property Cover Photo</label>
+          <div class="photo-picker-grid">
+            <button type="button" class="photo-choice selected" data-photo="images/hotel-1.jpg">
+              <img src="../images/hotel-1.jpg" alt="Luxury Villa" />
+            </button>
+            <button type="button" class="photo-choice" data-photo="images/host-property-2.jpg">
+              <img src="../images/host-property-2.jpg" alt="Mountain Cabin" />
+            </button>
+            <button type="button" class="photo-choice" data-photo="images/hotel-6.jpg">
+              <img src="../images/hotel-6.jpg" alt="Modern Apartment" />
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Amenities</label>
+          <div class="amenities-grid">
+            <label class="amenity-check"><input type="checkbox" name="amenity" value="Wi-Fi" checked /> Wi-Fi</label>
+            <label class="amenity-check"><input type="checkbox" name="amenity" value="Breakfast" checked /> Breakfast</label>
+            <label class="amenity-check"><input type="checkbox" name="amenity" value="Parking" checked /> Parking</label>
+            <label class="amenity-check"><input type="checkbox" name="amenity" value="AC" checked /> AC</label>
+            <label class="amenity-check"><input type="checkbox" name="amenity" value="Pool" /> Pool</label>
+            <label class="amenity-check"><input type="checkbox" name="amenity" value="Laundry" /> Laundry</label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Save Listing</button>
+          <a class="btn btn-outline" href="./dashboard.html">Cancel</a>
+        </div>
+      </form>
+
+      <!-- Right: Live Photo Preview -->
+      <aside class="card preview-sticky">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="font-size:1.1rem;font-weight:800;">Live photo preview</h2>
+          <span class="prop-cat">Guest View</span>
+        </div>
+
+        <div class="preview-frame">
+          <img id="prevImg" src="../images/hotel-1.jpg" alt="Live Property Preview" />
+        </div>
+
+        <h3 id="prevName" style="font-size:1.15rem;font-weight:800;">Property name</h3>
+        <div id="prevMeta" style="font-size:0.88rem;color:var(--text-muted);margin-top:2px;">City · Luxury Villa</div>
+        <div id="prevRate" style="font-size:1.25rem;font-weight:900;color:var(--primary);margin-top:8px;">PKR — / night</div>
+
+        <div class="preview-tags" id="prevAmenities"></div>
+
+        <div class="saved-banner" id="savedBanner">
+          ✓ Listing saved — Visible to guests. <a href="./dashboard.html" style="text-decoration:underline;margin-left:6px;">View on Dashboard →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Bar (Host · Listings · Trips · Help · Profile) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Host Navigation">
+    <a class="mb-item " href="./dashboard.html"><span>🏠</span><span>Host</span></a>
+    <a class="mb-item active" href="./add-edit.html"><span>➕</span><span>Listings</span></a>
+    <a class="mb-item " href="./bookings.html"><span>📅</span><span>Trips</span></a>
+    <a class="mb-item " href="./help.html"><span>❓</span><span>Help</span></a>
+    <button class="mb-item" type="button" data-host-trigger><span>👤</span><span>Profile</span></button>
+  </nav>
+
+  <!-- Host Account / Sign In Modal -->
+  <div class="backdrop" id="hostProfileModal" role="dialog" aria-modal="true" aria-label="Host Account">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Host Account &amp; Payout Profile</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="hostProfileForm">
+        <div class="field">
+          <label for="hostNameInput">Host Full Name</label>
+          <input id="hostNameInput" type="text" placeholder="Enter your host name" required />
+        </div>
+        <div class="field">
+          <label for="hostEmailInput">Host Email Address</label>
+          <input id="hostEmailInput" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="hostIbanInput">Payout Bank IBAN / Raast ID (PKR)</label>
+          <input id="hostIbanInput" type="text" placeholder="PK36SCBL0000001123456702" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" type="submit">Save &amp; Sign in</button>
+          <button class="btn btn-danger-outline" id="hostSignOutBtn" type="button">Sign out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/shafqat.js"></script>
+</body>
+</html>

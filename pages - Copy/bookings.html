@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Bookings — EasyLodging Host</title>
+  <link rel="stylesheet" href="../css/set5.css" />
+</head>
+<body data-page="bookings">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./dashboard.html">
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span> <span class="host-badge">Host</span>
+      </a>
+
+      <nav class="nav-center" id="navCenter" aria-label="Host Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link " href="./dashboard.html">Dashboard</a></li>
+          <li><a class="nav-link " href="./add-edit.html">Listings</a></li>
+          <li><a class="nav-link active" href="./bookings.html">Bookings</a></li>
+          <li><a class="nav-link " href="./help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
+          💱 <span data-curr-label>PKR</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
+        <button class="login-btn" type="button" data-host-trigger>Host Sign in</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Upcoming Guest Bookings</h1>
+        <p class="page-subtitle">Confirmed guest reservations across your listed properties.</p>
+      </div>
+      <a class="btn btn-primary" href="./dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <section class="table-card">
+      <table class="prop-table" style="display:table;">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Guest</th>
+            <th>Property</th>
+            <th>Stay Dates</th>
+            <th>Host Payout (<span data-curr-label>PKR</span>)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Bar (Host · Listings · Trips · Help · Profile) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Host Navigation">
+    <a class="mb-item " href="./dashboard.html"><span>🏠</span><span>Host</span></a>
+    <a class="mb-item " href="./add-edit.html"><span>➕</span><span>Listings</span></a>
+    <a class="mb-item active" href="./bookings.html"><span>📅</span><span>Trips</span></a>
+    <a class="mb-item " href="./help.html"><span>❓</span><span>Help</span></a>
+    <button class="mb-item" type="button" data-host-trigger><span>👤</span><span>Profile</span></button>
+  </nav>
+
+  <!-- Host Account / Sign In Modal -->
+  <div class="backdrop" id="hostProfileModal" role="dialog" aria-modal="true" aria-label="Host Account">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Host Account &amp; Payout Profile</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="hostProfileForm">
+        <div class="field">
+          <label for="hostNameInput">Host Full Name</label>
+          <input id="hostNameInput" type="text" placeholder="Enter your host name" required />
+        </div>
+        <div class="field">
+          <label for="hostEmailInput">Host Email Address</label>
+          <input id="hostEmailInput" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="hostIbanInput">Payout Bank IBAN / Raast ID (PKR)</label>
+          <input id="hostIbanInput" type="text" placeholder="PK36SCBL0000001123456702" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" type="submit">Save &amp; Sign in</button>
+          <button class="btn btn-danger-outline" id="hostSignOutBtn" type="button">Sign out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/shafqat.js"></script>
+</body>
+</html>

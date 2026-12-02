@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In &amp; VIP Login — EasyLodging</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="vip-strip" id="vipStrip"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
+        <span class="brand-name">Easy<span>Lodging</span></span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link " href="index.html">Home</a></li>
+          <li><a class="nav-link " href="explore.html">Explore Cities</a></li>
+          <li><a class="nav-link " href="search.html">Search Stays</a></li>
+          <li><a class="nav-link" href="#" onclick="openTripsModal(); return false;">Trips</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions" id="authSlot"></div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-visual">
+      <div>
+        <img class="auth-visual-logo" src="../images/logo.png" alt="EasyLodging" />
+      </div>
+      <div>
+        <span class="vip-chip" style="margin-bottom:12px;display:inline-block;">MEMBER &amp; VIP PORTAL</span>
+        <h1 style="font-size:2.2rem;line-height:1.18;margin-bottom:12px;">Stay. Explore. Belong.</h1>
+        <p style="color:#cbd5e1;max-width:440px;">Access your reservations, saved luxury properties, and exclusive VIP member pricing across Pakistan's top destinations.</p>
+        <ul class="auth-perks">
+          <li>✓ Instant booking confirmation &amp; saved trips</li>
+          <li>👑 20% automatic VIP discount on every hotel</li>
+          <li>✓ Complimentary early check-in &amp; priority support</li>
+        </ul>
+      </div>
+      <div style="font-size:0.84rem;color:#94a3b8;">© 2026 EasyLodging Hospitality</div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="card-meta">Choose Standard Login, Create Account, or VIP Member Login.</p>
+
+        <div class="auth-tabs-3">
+          <button class="auth-tab active" data-mode="login" type="button" onclick="selectLoginTab('login')">Sign In</button>
+          <button class="auth-tab" data-mode="signup" type="button" onclick="selectLoginTab('signup')">Sign Up</button>
+          <button class="auth-tab vip-tab" data-mode="vip" type="button" onclick="selectLoginTab('vip')">👑 VIP Login</button>
+        </div>
+
+        <div class="vip-info-box" id="vipInfoBox" style="display:none;">
+          <strong>👑 VIP Member Access:</strong> Enter code <strong>VIP2026</strong> below to unlock <strong>20% off</strong> all hotels and your Gold VIP badge, or use one-click demo access.
+        </div>
+
+        <form id="dedicatedAuthForm" data-mode="login">
+          <div class="form-group" id="nameGroup" style="display:none;">
+            <label for="loginName">Full Name</label>
+            <input id="loginName" type="text" placeholder="Ayesha Khan" />
+          </div>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" placeholder="you@easylodging.pk" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="••••••••" required />
+          </div>
+          <div class="form-group" id="vipCodeGroup" style="display:none;">
+            <label for="vipCode">VIP Access Code</label>
+            <input id="vipCode" type="text" placeholder="Enter VIP2026" />
+          </div>
+
+          <button class="btn btn-primary" id="dedicatedSubmitBtn" type="submit" style="width:100%;margin-top:4px;">Sign In</button>
+          <button class="btn btn-outline" type="button" onclick="demoVipLogin()" style="width:100%;margin-top:10px;">⚡ One-Click Demo VIP Login</button>
+          <div class="auth-msg" id="authMsg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-tab-bar" aria-label="Mobile Navigation">
+    <a class="tab-item" href="index.html"><span>🏠</span>Home</a>
+    <a class="tab-item" href="explore.html"><span>🗺️</span>Explore</a>
+    <a class="tab-item" href="search.html"><span>🔍</span>Search</a>
+    <a class="tab-item active" href="login.html"><span>👑</span>Login</a>
+  </nav>
+
+  <div class="modal-backdrop" id="tripsModal">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="closeTripsModal()">✕</button>
+      <h3 style="margin-bottom:14px;">My Trips &amp; Saved Stays</h3>
+      <div id="tripsList"></div>
+    </div>
+  </div>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Stays &amp; Wishlists — EasyLodging</title>
+  <link rel="stylesheet" href="../css/set4.css" />
+</head>
+<body data-page="saved">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./saved.html">
+        <img class="brand-logo" src="../images/logo.png" alt="EasyLodging Logo" />
+        Easy<span>Lodging</span>
+      </a>
+
+      <nav class="nav-center" id="navCenter" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="./saved.html">Saved Stays</a></li>
+          <li><a class="nav-link " href="./profile.html">Profile &amp; Preferences</a></li>
+          <li><a class="nav-link " href="./reviews.html">Reviews &amp; Ratings</a></li>
+          <li><a class="nav-link " href="./hospitality.html">Hospitality &amp; Hotels</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-cycle-currency title="Click to switch currency automatically">
+          💱 <span data-curr-label>PKR</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle Day/Night Mode">🌙 <span class="hide-xs">Night</span></button>
+        <button class="login-btn" type="button" data-login-trigger>Sign in</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Saved Stays &amp; Wishlists</h1>
+        <p class="page-subtitle">Organize your favorite hotels into custom lists and book anytime.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" id="restoreAllTopBtn" type="button">↺ Restore All Stays</button>
+        <a class="btn btn-teal btn-sm" href="./profile.html">💱 Change Currency (<span data-curr-label>PKR</span>)</a>
+      </div>
+    </div>
+
+    <!-- Collection Filter Buttons + "+ New List" -->
+    <div class="filter-chips-bar" id="collectionChips" role="tablist" aria-label="Wishlist Collections"></div>
+
+    <!-- Visual Collections Showcase with Hotel Pictures -->
+    <div class="section-label">
+      <span>Your Collections</span>
+    </div>
+    <section class="collections-grid" id="collectionsGrid"></section>
+
+    <!-- Saved Hotel Cards Grid -->
+    <div class="section-label">
+      <span>Saved Hotels</span>
+    </div>
+    <section class="saved-grid" id="savedStaysGrid"></section>
+  </main>
+
+  <!-- Create New List Modal -->
+  <div class="backdrop" id="newListModal" role="dialog" aria-modal="true" aria-label="Create New List">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Create New List</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="newListForm">
+        <div class="field">
+          <label for="newListName">Collection / List Name</label>
+          <input id="newListName" type="text" placeholder="e.g., Northern Valley Trips" required />
+        </div>
+        <div class="field">
+          <label>Choose Collection Cover Photo</label>
+          <div class="cover-picker">
+            <button type="button" class="cover-opt selected" data-cover="images/collection-1.jpg"><img src="../images/collection-1.jpg" alt="Cover 1" /></button>
+            <button type="button" class="cover-opt" data-cover="images/collection-2.jpg"><img src="../images/collection-2.jpg" alt="Cover 2" /></button>
+            <button type="button" class="cover-opt" data-cover="images/hotel-1.jpg"><img src="../images/hotel-1.jpg" alt="Cover 3" /></button>
+            <button type="button" class="cover-opt" data-cover="images/hotel-2.jpg"><img src="../images/hotel-2.jpg" alt="Cover 4" /></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">+ Create List</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Property Details & Quick Book Modal (State 1) -->
+  <div class="backdrop" id="bookStayModal" role="dialog" aria-modal="true" aria-label="Book Saved Stay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Property Details &amp; Booking</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="img-frame img-hotel" style="margin-bottom:14px;">
+        <img id="bookImg" src="../images/hotel-1.jpg" alt="Hotel" />
+      </div>
+      <h3 id="bookHotelName" style="font-size:1.15rem;font-weight:800;">Hotel Name</h3>
+      <p id="bookHotelMeta" style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;"></p>
+      <form id="confirmQuickBookForm">
+        <div class="field-grid">
+          <div class="field">
+            <label for="bookNights">Nights</label>
+            <select id="bookNights">
+              <option value="1">1 Night</option>
+              <option value="2" selected>2 Nights</option>
+              <option value="3">3 Nights</option>
+              <option value="5">5 Nights</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookGuests">Guests</label>
+            <select id="bookGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="rate-preview-box">
+          <span style="font-weight:700;">Estimated Total</span>
+          <strong id="bookTotalVal" style="font-size:1.25rem;color:var(--primary);">PKR 57,000</strong>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Confirm Instant Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a class="mb-item active" href="./saved.html"><span>❤️</span><span>Saved</span></a>
+    <a class="mb-item " href="./profile.html"><span>👤</span><span>Profile</span></a>
+    <a class="mb-item " href="./reviews.html"><span>★</span><span>Reviews</span></a>
+    <button class="mb-item" type="button" data-cycle-currency><span>💱</span><span data-curr-label>PKR</span></button>
+    <button class="mb-item" type="button" data-login-trigger><span>🔑</span><span>Sign in</span></button>
+  </nav>
+
+  <!-- Sign In Modal -->
+  <div class="backdrop" id="loginModal" role="dialog" aria-modal="true" aria-label="Sign in">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Sign in to EasyLodging</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      </div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginName">Full Name</label>
+          <input id="loginName" type="text" placeholder="e.g., Ali Raza" required />
+        </div>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="ali.raza@example.com" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/set4.js"></script>
+</body>
+</html>
